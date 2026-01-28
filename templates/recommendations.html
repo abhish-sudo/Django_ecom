@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Personalized Recommendations</h1>
+<p class="lead">Products selected just for you using AI algorithms</p>
+
+<section class="mb-5">
+    <h2>Hybrid Recommendations</h2>
+    <p class="text-muted">Best of collaborative and content-based filtering</p>
+    <div class="row">
+        {% for product in hybrid %}
+        <div class="col-md-3 mb-3">
+            <div class="card product-card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+                {% else %}
+                <div class="card-img-top product-img bg-secondary"></div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name|truncatewords:3 }}</h5>
+                    <p class="text-primary fw-bold">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-primary">View</a>
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn btn-sm btn-success">Add</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No recommendations yet. Browse and interact with products to get personalized suggestions!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2>Based on Similar Users</h2>
+    <p class="text-muted">Collaborative filtering recommendations</p>
+    <div class="row">
+        {% for product in collaborative %}
+        <div class="col-md-3 mb-3">
+            <div class="card product-card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+                {% else %}
+                <div class="card-img-top product-img bg-secondary"></div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name|truncatewords:3 }}</h5>
+                    <p class="text-primary fw-bold">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-primary">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2>Based on Your Preferences</h2>
+    <p class="text-muted">Content-based filtering recommendations</p>
+    <div class="row">
+        {% for product in content_based %}
+        <div class="col-md-3 mb-3">
+            <div class="card product-card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.name }}">
+                {% else %}
+                <div class="card-img-top product-img bg-secondary"></div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name|truncatewords:3 }}</h5>
+                    <p class="text-primary fw-bold">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-primary">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
